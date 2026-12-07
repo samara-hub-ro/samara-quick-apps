@@ -9,6 +9,15 @@ for each release.
 
 ## [Unreleased]
 
+## [2.0.3] — 2026-12-07
+
+### Fixed
+
+- **Qt 6.12 compatibility.** Omarchy 4.5+ ships Qt 6.12, which shadows a bare
+  `Color` with its own type. Every use is now `Commons.Color` (with
+  `import qs.Commons as Commons`), the convention of the shell's own plugins
+  (marketplace check `qt612-unqualified-color`). No behaviour change.
+
 ## [2.0.2] — 2026-12-07
 
 ### Fixed
@@ -389,7 +398,8 @@ First public release.
   exposes it, for the same icon resolution and launch feedback as the Omarchy
   menu, and falls back to the desktop entry itself otherwise.
 
-[Unreleased]: https://github.com/samara-hub-ro/samara-quick-apps/compare/v2.0.2...HEAD
+[Unreleased]: https://github.com/samara-hub-ro/samara-quick-apps/compare/v2.0.3...HEAD
+[2.0.3]: https://github.com/samara-hub-ro/samara-quick-apps/releases/tag/v2.0.3
 [2.0.2]: https://github.com/samara-hub-ro/samara-quick-apps/releases/tag/v2.0.2
 [2.0.1]: https://github.com/samara-hub-ro/samara-quick-apps/releases/tag/v2.0.1
 [2.0.0]: https://github.com/samara-hub-ro/samara-quick-apps/releases/tag/v2.0.0

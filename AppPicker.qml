@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "AppsModel.js" as Model
 
@@ -16,7 +17,7 @@ Item {
   // Ids already in the target category — shown, but marked and inert.
   property var takenIds: []
   property var iconFor: null
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
   property int rowHeight: Style.space(34)
 

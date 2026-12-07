@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // One application in the grid. At rest it is an icon and its name, and
@@ -31,8 +32,8 @@ Item {
   // A key that launches this tile straight away ("1".."9"), shown only while
   // the panel owns the keyboard.
   property string hint: ""
-  property color accent: Color.accent
-  property color foreground: Color.foreground
+  property color accent: Commons.Color.accent
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
 
   // Cascade-in on open: tiles fade up in reading order, a few milliseconds
@@ -183,7 +184,7 @@ Item {
     iconText: "✕"
     tooltipText: "Remove"
     foreground: root.foreground
-    hoverColor: Color.urgent
+    hoverColor: Commons.Color.urgent
     fontFamily: root.fontFamily
     fontSize: Style.font.caption
     size: Style.space(18)

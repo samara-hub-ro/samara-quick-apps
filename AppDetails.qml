@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The card that slides out beside the panel while the pointer rests on a
@@ -43,21 +44,21 @@ BorderSurface {
 
   readonly property bool hovered: cardHover.hovered
 
-  property color foreground: Color.popups.text
-  property color accent: Color.accent
+  property color foreground: Commons.Color.popups.text
+  property color accent: Commons.Color.accent
   property string fontFamily: Style.font.family
   property real surfaceOpacity: 1.0
 
   readonly property color dim: Qt.darker(foreground, 1.45)
-  readonly property color danger: Color.urgent
+  readonly property color danger: Commons.Color.urgent
   readonly property int cardWidth: Style.space(272)
 
   width: cardWidth
   height: body.implicitHeight + contentTopInset + contentBottomInset
   padding: Style.spacing.popupPadding
   radius: Style.cornerRadius
-  color: Qt.rgba(Color.popups.background.r, Color.popups.background.g, Color.popups.background.b, root.surfaceOpacity)
-  borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(2)))
+  color: Qt.rgba(Commons.Color.popups.background.r, Commons.Color.popups.background.g, Commons.Color.popups.background.b, root.surfaceOpacity)
+  borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(2)))
 
   HoverHandler { id: cardHover }
 
@@ -424,7 +425,7 @@ BorderSurface {
           default: return "Force quit"
           }
         }
-        color: quitButton.armed ? Color.popups.background : root.danger
+        color: quitButton.armed ? Commons.Color.popups.background : root.danger
         font.family: root.fontFamily
         font.pixelSize: Style.font.caption
         font.bold: true

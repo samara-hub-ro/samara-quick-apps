@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // A line over time, in one colour: a stroke and a faint wash under it. No
 // axes and no grid — the number beside it carries the value; the line only
@@ -12,7 +13,7 @@ Canvas {
   id: root
 
   property var values: []
-  property color color: Color.accent
+  property color color: Commons.Color.accent
   property real floor: 10
   property int capacity: 60
   property real lineWidth: Math.max(1, Style.space(1.5))

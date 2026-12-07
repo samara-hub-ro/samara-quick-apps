@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The popup surface for the Quick Apps widget.
@@ -27,9 +28,9 @@ PanelWindow {
   property int gap: Style.gapsOut
   property int contentWidth: Style.space(360)
   property int contentHeight: Style.space(220)
-  property color surfaceColor: Color.popups.background
+  property color surfaceColor: Commons.Color.popups.background
   property real surfaceOpacity: 1.0
-  property var borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(2)))
+  property var borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(2)))
   property bool open: false
 
   // A second item on the overlay layer that takes input while

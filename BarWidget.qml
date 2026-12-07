@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import Quickshell.Wayland
 import "AppsModel.js" as Model
@@ -172,8 +173,8 @@ Panel {
   // The whole palette: the theme's popup text and its accent. Both are live
   // bindings to the current Omarchy theme, so switching themes recolours the
   // panel with it and nothing here ever names a colour of its own.
-  readonly property color panelForeground: Color.popups.text
-  readonly property color accent: Color.accent
+  readonly property color panelForeground: Commons.Color.popups.text
+  readonly property color accent: Commons.Color.accent
   readonly property color dim: Qt.darker(panelForeground, 1.5)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
@@ -1720,7 +1721,7 @@ Panel {
                         iconText: "✕"
                         tooltipText: "Delete category"
                         foreground: root.panelForeground
-                        hoverColor: Color.urgent
+                        hoverColor: Commons.Color.urgent
                         fontFamily: root.fontFamily
                         fontSize: Style.font.bodySmall
                         size: Style.space(20)
