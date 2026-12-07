@@ -247,7 +247,8 @@ button offers **SIGKILL**, which goes through the scope's `cgroup.kill` and
 takes the whole tree at once.
 
 `killapp.sh` checks its target itself rather than trusting the panel: only a
-scope under your own `app.slice`, or a single process you own. Hyprland and the
+scope under your own `app.slice`. There is no bare-pid path (a pid can be
+reused by another process between the click and the signal). Hyprland and the
 shell live in `session.slice`, so there is no value that can take the desktop
 down with the application.
 
@@ -629,7 +630,10 @@ without root. See *What open apps cost*.
 
 **Force quit is not in the card.** It appears only for an application with a
 window open, and only once the monitor has sampled it (within 3 seconds of
-opening the panel) — and not at all with `showMonitor` off.
+opening the panel) — and not at all with `showMonitor` off. It is also hidden
+for an application whose process does not run in an application scope (for
+example one started by hand from a terminal): the monitor still shows it, but
+there is no safe target to signal, so end it from the terminal instead.
 
 **Clicking an open application starts a new copy anyway.** Its window was not
 recognised as belonging to it (see the counting rules above — the same matching

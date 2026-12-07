@@ -160,7 +160,7 @@ Item {
 
   function signalGroup(group, sig) {
     var g = String(group || "")
-    if (g.length === 0 || (sig !== "TERM" && sig !== "KILL")) return
+    if (g.length === 0 || g.indexOf("pid:") === 0 || (sig !== "TERM" && sig !== "KILL")) return
     Quickshell.execDetached(["/usr/bin/timeout", "3", "/usr/bin/bash", root.killPath, "--", g, sig])
   }
 

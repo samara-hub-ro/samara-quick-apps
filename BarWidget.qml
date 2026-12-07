@@ -781,6 +781,13 @@ Panel {
     return entry ? entry.groups.slice() : []
   }
 
+  // The groups Force quit may signal: application scopes only. A bare `pid:<n>` group (a window whose
+  // process is not in an application scope) is shown in the monitor but never signalled, because a pid
+  // can be reused by another process before the signal lands.
+  function quittableGroupsFor(appId) {
+    return root.groupsFor(appId).filter(function(g) { return String(g).indexOf("pid:") !== 0 })
+  }
+
   readonly property var monitorRows: {
     var rows = []
     for (var key in root.monitorApps) {
@@ -851,7 +858,7 @@ Panel {
 
   function quitClicked(app) {
     if (!app || !app.id) return
-    var groups = root.groupsFor(app.id)
+    var groups = root.quittableGroupsFor(app.id)
     if (groups.length === 0) return
     if (root.quitAppId !== app.id || root.quitState === "") {
       root.quitAppId = app.id
@@ -2089,6 +2096,7 @@ Panel {
     stats: subject && root.showMonitor ? root.statsFor(subject.id) : null
     sampleCapacity: procMonitor.historyLength
     quitState: subject && root.quitAppId === subject.id ? root.quitState : ""
+    canQuit: subject ? root.quittableGroupsFor(subject.id).length > 0 : false
     foreground: root.panelForeground
     accent: root.accent
     fontFamily: root.fontFamily

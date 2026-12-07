@@ -9,6 +9,20 @@ for each release.
 
 ## [Unreleased]
 
+## [2.0.2] — 2026-12-07
+
+### Fixed
+
+- **Force quit can no longer signal a recycled pid.** `killapp.sh` had a
+  fallback for windows whose process is not in an application scope: it
+  checked that the pid belonged to the user, then signalled it. If the
+  application exited between the click and the signal and the pid was reused by
+  another process of the same user, that process was ended instead (marketplace
+  review of 2.0.1, #15695). The pid path is gone: only a cgroup under the
+  user's own `app.slice` ending in `.scope` is accepted, and `pid:<n>` is
+  refused. The monitor still shows such applications, but Force quit is hidden
+  for them. `tests/killapp.sh` covers the accepted and refused shapes.
+
 ## [2.0.1] — 2026-11-23
 
 ### Fixed
@@ -375,7 +389,8 @@ First public release.
   exposes it, for the same icon resolution and launch feedback as the Omarchy
   menu, and falls back to the desktop entry itself otherwise.
 
-[Unreleased]: https://github.com/samara-hub-ro/samara-quick-apps/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/samara-hub-ro/samara-quick-apps/compare/v2.0.2...HEAD
+[2.0.2]: https://github.com/samara-hub-ro/samara-quick-apps/releases/tag/v2.0.2
 [2.0.1]: https://github.com/samara-hub-ro/samara-quick-apps/releases/tag/v2.0.1
 [2.0.0]: https://github.com/samara-hub-ro/samara-quick-apps/releases/tag/v2.0.0
 [1.5.0]: https://github.com/samara-hub-ro/samara-quick-apps/releases/tag/v1.5.0

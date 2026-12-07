@@ -3,14 +3,15 @@
 #
 #   killapp.sh -- <group> TERM|KILL
 #
-# <group> is what procstats.sh reported: an application scope's cgroup path,
-# or `pid:<pid>`. Only two shapes are honoured, and both are checked here
-# rather than trusted from the caller:
+# <group> is what procstats.sh reported: an application scope's cgroup path.
+# Only that shape is honoured, and it is checked here rather than trusted from
+# the caller: a cgroup under this user's own `app.slice`, ending in `.scope` —
+# never `session.slice`, which is where Hyprland and the shell itself live, so
+# there is no value that can take the desktop down with the application.
 #
-#   * a cgroup under this user's own `app.slice`, ending in `.scope` — never
-#     `session.slice`, which is where Hyprland and the shell itself live, so
-#     there is no value that can take the desktop down with the application;
-#   * a single pid owned by this user.
+# There is deliberately no bare-pid path (`pid:<pid>` is refused): a pid can be
+# reused by an unrelated process between the click and the signal, while a
+# scope names the application itself and goes away with it.
 #
 # TERM goes to every process in the scope, so the application can still save
 # and exit. KILL uses the cgroup's own `cgroup.kill`, which takes the whole
@@ -24,14 +25,6 @@ sig="${2:-}"
 [[ "$sig" == TERM || "$sig" == KILL ]] || exit 2
 
 uid=$(id -u)
-
-if [[ "$group" == pid:* ]]; then
-  pid=${group#pid:}
-  [[ "$pid" =~ ^[0-9]+$ && "$pid" -gt 1 ]] || exit 2
-  [[ "$(stat -c %u "/proc/$pid" 2>/dev/null)" == "$uid" ]] || exit 2
-  kill -s "$sig" -- "$pid" 2>/dev/null
-  exit 0
-fi
 
 prefix="/user.slice/user-$uid.slice/user@$uid.service/app.slice/"
 [[ "$group" == "$prefix"*.scope && "$group" != *..* && "$group" != */session.slice/* ]] || exit 2

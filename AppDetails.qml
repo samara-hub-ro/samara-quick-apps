@@ -36,6 +36,8 @@ BorderSurface {
   // "", "armed" (one more click ends it), "ending" (TERM sent),
   // "stubborn" (still there after TERM; the next click is KILL).
   property string quitState: ""
+  // False when none of the application's processes sits in an application scope: there is nothing safe to signal.
+  property bool canQuit: false
 
   signal quitClicked()
 
@@ -399,7 +401,7 @@ BorderSurface {
     Rectangle {
       id: quitButton
       // Only with the monitor's groups in hand: that is what it signals.
-      visible: root.windows > 0 && root.stats !== null
+      visible: root.windows > 0 && root.stats !== null && root.canQuit
       width: parent.width
       height: Style.space(28)
       radius: Style.cornerRadius
