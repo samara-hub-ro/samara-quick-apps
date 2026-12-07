@@ -26,5 +26,21 @@ expect 2 "$base/session.slice/app.slice/x.scope" KILL
 expect 2 "$base/app.slice/x.scope" HUP
 expect 0 "$base/app.slice/does-not-exist.scope" TERM
 
+# Real scopes (skipped without systemd --user): both signals end the whole scope through the scope-level path.
+if command -v systemd-run >/dev/null 2>&1 && systemctl --user is-system-running >/dev/null 2>&1; then
+  for sig in TERM KILL; do
+    unit="killapp-test-$sig-$$"
+    systemd-run --user --scope --slice=app-graphical.slice --unit="$unit" -- sleep 60 >/dev/null 2>&1 &
+    for _ in 1 2 3 4 5 6 7 8 9 10; do systemctl --user is-active --quiet "$unit.scope" && break; sleep 0.3; done
+    group=$(systemctl --user show -p ControlGroup --value "$unit.scope")
+    expect 0 "$group" "$sig"
+    sleep 1
+    if systemctl --user is-active --quiet "$unit.scope"; then
+      echo "FAIL: $sig left scope $unit.scope running"; fail=1
+      systemctl --user kill --signal=SIGKILL "$unit.scope" 2>/dev/null
+    fi
+  done
+fi
+
 [[ $fail -eq 0 ]] && echo "killapp: all checks passed"
 exit $fail

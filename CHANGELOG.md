@@ -9,6 +9,20 @@ for each release.
 
 ## [Unreleased]
 
+## [2.0.4] — 2026-12-07
+
+### Fixed
+
+- **Force quit signals the scope, not pids read from it.** TERM (and KILL when
+  `cgroup.kill` is not writable) walked `cgroup.procs` and signalled each pid
+  separately, so a process that exited between the listing and the signal could
+  have its pid reused by another application (marketplace review of 2.0.2,
+  #17322). TERM is now `systemctl --user kill --signal=SIGTERM` on the scope
+  unit, and KILL uses `cgroup.kill` (or the same `systemctl` call), so the
+  signal goes to the scope's own processes. With neither available the script
+  exits 1 and does nothing: there is no per-pid fallback. `tests/killapp.sh`
+  now also ends real scopes with both signals.
+
 ## [2.0.3] — 2026-12-07
 
 ### Fixed
@@ -398,7 +412,8 @@ First public release.
   exposes it, for the same icon resolution and launch feedback as the Omarchy
   menu, and falls back to the desktop entry itself otherwise.
 
-[Unreleased]: https://github.com/samara-hub-ro/samara-quick-apps/compare/v2.0.3...HEAD
+[Unreleased]: https://github.com/samara-hub-ro/samara-quick-apps/compare/v2.0.4...HEAD
+[2.0.4]: https://github.com/samara-hub-ro/samara-quick-apps/releases/tag/v2.0.4
 [2.0.3]: https://github.com/samara-hub-ro/samara-quick-apps/releases/tag/v2.0.3
 [2.0.2]: https://github.com/samara-hub-ro/samara-quick-apps/releases/tag/v2.0.2
 [2.0.1]: https://github.com/samara-hub-ro/samara-quick-apps/releases/tag/v2.0.1

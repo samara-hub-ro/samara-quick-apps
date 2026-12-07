@@ -13,9 +13,19 @@
 # reused by an unrelated process between the click and the signal, while a
 # scope names the application itself and goes away with it.
 #
-# TERM goes to every process in the scope, so the application can still save
-# and exit. KILL uses the cgroup's own `cgroup.kill`, which takes the whole
-# tree at once, children forked in the meantime included.
+# The signal is delivered to the scope as a whole, never to pids read from the
+# cgroup: enumerating pids and signalling them one by one leaves a window in
+# which a process can exit and its pid be reused by another application.
+#
+#   * KILL uses the cgroup's own `cgroup.kill`, which takes the whole tree at
+#     once, children forked in the meantime included (or, when that file is not
+#     writable, `systemctl --user kill`);
+#   * TERM uses `systemctl --user kill --signal=SIGTERM` on the scope unit, so
+#     the application can still save and exit and systemd signals the scope's
+#     own processes.
+#
+# If neither scope-level path is available the script fails closed (exit 1):
+# it never falls back to signalling individual pids.
 set -u
 export LC_ALL=C
 
@@ -32,12 +42,14 @@ prefix="/user.slice/user-$uid.slice/user@$uid.service/app.slice/"
 dir="/sys/fs/cgroup$group"
 [[ -d "$dir" ]] || exit 0
 
+unit=${group##*/}
+[[ "$unit" =~ ^[A-Za-z0-9:_.@\\-]+\.scope$ ]] || exit 2
+
 if [[ "$sig" == KILL && -w "$dir/cgroup.kill" ]]; then
-  echo 1 > "$dir/cgroup.kill"
+  echo 1 > "$dir/cgroup.kill" || exit 1
   exit 0
 fi
 
-while read -r pid; do
-  [[ "$pid" =~ ^[0-9]+$ ]] && kill -s "$sig" -- "$pid" 2>/dev/null
-done < "$dir/cgroup.procs"
+command -v systemctl >/dev/null 2>&1 || exit 1
+systemctl --user kill --kill-whom=all --signal="SIG$sig" -- "$unit" 2>/dev/null || exit 1
 exit 0

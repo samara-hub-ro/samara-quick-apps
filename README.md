@@ -241,7 +241,7 @@ all of it off with `showMonitor`.
 The card of an open application ends with **Force quit**. It takes two clicks:
 the first arms it (it turns solid and says *Click again to end it*, and
 disarms itself after a few seconds), the second sends **SIGTERM** to every
-process in the application's scope, so it can still save and exit cleanly. If
+process in the application's scope (one `systemctl --user kill` on the scope, never pid by pid), so it can still save and exit cleanly. If
 a window is still there three seconds later — a truly hung application — the
 button offers **SIGKILL**, which goes through the scope's `cgroup.kill` and
 takes the whole tree at once.
